@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>IGODYE RENTALS — Final Responsive (Filters + Mobile Menu + PDF)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>IGODYE RENTALS — Final iPhone-Optimized</title>
 <style>
   :root{
     --bg:#070607;
@@ -11,63 +11,83 @@
     --gold:#b88f2a;
     --accent:#0ea5a4;
     --card-bg: rgba(255,255,255,0.02);
-    --max-width:1200px;
+    --max-width:1100px;
   }
   *{box-sizing:border-box}
-  html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial,Helvetica,sans-serif;background:linear-gradient(180deg,#030303,var(--bg));color:#eee;-webkit-font-smoothing:antialiased}
-  a{text-decoration:none;color:inherit}
-  /* Top nav */
-  .topnav{width:100%;background:linear-gradient(180deg,#050505,#0b0b0b);border-bottom:1px solid rgba(255,255,255,0.03);position:sticky;top:0;z-index:60}
-  .topnav .inner{max-width:var(--max-width);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px}
-  .brand{display:flex;gap:12px;align-items:center}
-  .logo-square{width:40px;height:40px;border-radius:8px;background:linear-gradient(135deg,var(--gold),#f0daa0);display:flex;align-items:center;justify-content:center;color:#0b0b0c;font-weight:800}
+  html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background:linear-gradient(180deg,#030303,var(--bg)); color:#eee; -webkit-font-smoothing:antialiased; -webkit-text-size-adjust:100%;}
+  a{color:inherit;text-decoration:none}
+
+  /* Top navigation */
+  .topnav{width:100%;background:linear-gradient(180deg,#050505,#0b0b0b);border-bottom:1px solid rgba(255,255,255,0.03);position:sticky;top:0;z-index:80}
+  .topnav .inner{max-width:var(--max-width);margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:10px 12px;gap:12px}
+  .brand{display:flex;gap:10px;align-items:center}
+  .logo-square{width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,var(--gold),#f0daa0);display:flex;align-items:center;justify-content:center;color:#0b0b0c;font-weight:800}
+  .title{font-weight:800;color:var(--gold);font-size:16px;line-height:1}
+  .tag{font-size:12px;color:var(--muted)}
   .top-actions{display:flex;gap:8px;align-items:center}
   .btn{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 12px;border-radius:8px;color:var(--gold);cursor:pointer;font-weight:600}
   .btn.primary{background:var(--gold);color:#0b0b0c;border:0}
   .hamburger{display:none;font-size:20px;padding:6px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:var(--gold)}
-  /* layout */
-  .wrap{max-width:var(--max-width);margin:14px auto;padding:12px;display:block}
+
+  /* Main layout */
+  .wrap{max-width:var(--max-width);margin:14px auto;padding:12px}
   .layout{display:grid;grid-template-columns:260px 1fr;gap:12px}
-  aside{background:linear-gradient(180deg,#071227,#07121a);padding:16px;border-radius:10px;color:var(--gold);height:calc(100vh - 120px);overflow:auto;position:sticky;top:66px}
+  aside{background:linear-gradient(180deg,#071227,#07121a);padding:14px;border-radius:10px;color:var(--gold);height:calc(100vh - 120px);position:sticky;top:66px;overflow:auto}
   nav button{display:block;width:100%;text-align:left;padding:10px;margin-bottom:6px;background:transparent;border:0;color:rgba(212,175,55,0.95);border-radius:8px;cursor:pointer;font-weight:600}
   nav button.active{background:rgba(184,143,42,0.06);color:var(--gold)}
   .aside-footer{margin-top:12px;color:var(--muted);font-size:13px}
+
   main{min-height:60vh}
-  /* cards & dashboard */
+
+  /* Cards and content */
   .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:12px;border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,0.55)}
-  .insights-wrapper{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px}
-  .insights{display:flex;gap:12px;margin-bottom:12px}
-  .insight{min-width:220px;flex:0 0 220px;background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));border:1px solid rgba(184,143,42,0.06);padding:12px;border-radius:10px}
-  .insight .title{font-size:13px;color:var(--muted);margin-bottom:6px}
-  .insight .value{font-size:18px;font-weight:800;color:#fff}
+  .insights { display:grid; gap:12px; margin-bottom:12px; }
+  /* vertical stacking: 1 column mobile, 2 columns tablet, 3 columns desktop */
+  @media(min-width: 1000px) { .insights { grid-template-columns: repeat(3, 1fr); } }
+  @media(min-width: 700px) and (max-width:999px) { .insights { grid-template-columns: repeat(2, 1fr); } }
+  @media(max-width:699px) { .insights { grid-template-columns: 1fr; } }
+  .insight{background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));border:1px solid rgba(184,143,42,0.06);padding:14px;border-radius:10px}
+  .insight .title{font-size:13px;color:var(--muted);margin-bottom:8px}
+  .insight .value{font-size:20px;font-weight:800;color:#fff}
+
   .grid-2{display:grid;grid-template-columns:2fr 1fr;gap:12px}
-  .recent-table{width:100%;border-collapse:collapse}
-  th,td{padding:8px;text-align:left;border-bottom:1px solid rgba(255,255,255,0.03);font-size:14px;color:#fff}
-  th{color:var(--muted);font-weight:700}
-  input,select{padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:rgba(255,255,255,0.01);color:#fff;width:100%}
+  @media(max-width:900px){ .grid-2{grid-template-columns:1fr} }
+
+  table.recent{width:100%;border-collapse:collapse}
+  table.recent th, table.recent td{padding:8px;text-align:left;border-bottom:1px solid rgba(255,255,255,0.03);font-size:14px}
+  table.recent th{color:var(--muted);font-weight:700}
+  .overflow-x{overflow:auto;-webkit-overflow-scrolling:touch}
+
+  input,select,textarea{padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:rgba(255,255,255,0.01);color:#fff;width:100%}
   .form-row{display:flex;gap:8px}
-  .form-row>*{flex:1}
+  .form-row > *{flex:1}
   .small{font-size:13px;color:var(--muted)}
-  /* modal */
-  .modal-backdrop{position:fixed;inset:0;background:rgba(2,6,23,0.6);display:none;align-items:center;justify-content:center;z-index:1000;padding:10px}
+
+  /* Modal */
+  .modal-backdrop{position:fixed;inset:0;background:rgba(2,6,23,0.6);display:none;align-items:center;justify-content:center;z-index:1000;padding:12px}
   .modal{width:820px;max-width:100%;background:#0b0b0b;border-radius:8px;padding:14px;color:var(--gold)}
-  .modal-body{max-height:70vh;overflow:auto;background:linear-gradient(180deg,#070707,#0b0b0b);padding:12px;border-radius:6px}
+  .modal-body{max-height:80vh;overflow:auto;background:linear-gradient(180deg,#070707,#0b0b0b);padding:12px;border-radius:6px}
   .modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
   .receipt-preview{border:2px solid rgba(184,143,42,0.22);padding:12px;border-radius:8px;background:linear-gradient(180deg,#070707,#0b0b0b);color:var(--gold)}
-  /* mobile */
+
+  /* Sidebar mobile slide from left */
   @media (max-width:1000px){
     .layout{grid-template-columns:1fr}
-    aside{position:fixed;left:-320px;top:66px;height:calc(100vh - 66px);width:300px;transition:left .28s ease;z-index:80}
-    aside.open{left:8px}
+    aside{position:fixed;left:-340px;top:66px;height:calc(100vh - 66px);width:320px;transition:left .28s ease;z-index:90}
+    aside.open{left:12px}
     .hamburger{display:inline-block}
     .top-actions{display:none}
+    .wrap{margin:8px}
+    main{padding-top:8px}
   }
-  @media (max-width:760px){
-    .insight{min-width:260px;flex:0 0 260px}
-  }
+
+  /* Make tables and lists comfortable on small screens */
   @media (max-width:480px){
     .btn{padding:10px 14px;font-size:15px;border-radius:10px}
+    .logo-square{width:38px;height:38px}
+    .title{font-size:14px}
   }
+
   /* print */
   @media print{
     body *{visibility:hidden}
@@ -81,13 +101,13 @@
 <!-- TOP NAV -->
 <div class="topnav">
   <div class="inner">
-    <div style="display:flex;align-items:center;gap:12px">
-      <button class="hamburger" id="hamburgerBtn" aria-label="Open menu">☰</button>
-      <div class="brand">
+    <div style="display:flex;align-items:center;gap:10px">
+      <button id="hamburgerBtn" class="hamburger" aria-label="Open menu">☰</button>
+      <div class="brand" role="banner">
         <div class="logo-square">IG</div>
         <div>
-          <div style="font-weight:800;color:var(--gold)">IGODYE RENTALS</div>
-          <div class="small" style="color:var(--muted)">Luxury Yearly Rent Management</div>
+          <div class="title">IGODYE RENTALS</div>
+          <div class="tag">Yearly Rent Management</div>
         </div>
       </div>
     </div>
@@ -102,7 +122,7 @@
 <div class="wrap">
   <div class="layout">
     <!-- Sidebar -->
-    <aside id="sidebar">
+    <aside id="sidebar" aria-hidden="false">
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
         <div style="font-weight:800">IGODYE RENTALS</div>
         <div class="small" style="margin-left:auto;color:var(--muted)">Luxury</div>
@@ -124,7 +144,7 @@
       </div>
     </aside>
 
-    <!-- Main -->
+    <!-- MAIN -->
     <main>
       <div id="appContent"></div>
     </main>
@@ -157,15 +177,15 @@
 </div>
 
 <script>
-/* --------------------- Helpers & storage --------------------- */
-const KEY = { P:'ig_props_final2', T:'ig_tenants_final2', PAY:'ig_payments_final2', BIZ:'ig_business_final2' };
-const uid = ()=>Math.random().toString(36).slice(2,9);
-function load(k,fallback){ try{ const r = localStorage.getItem(k); return r? JSON.parse(r): fallback }catch(e){ return fallback } }
-function save(k,v){ localStorage.setItem(k, JSON.stringify(v)) }
-function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;') }
+/* ================= Helpers & storage ================= */
+const KEY = { P:'ig_props_final_mobile', T:'ig_tenants_final_mobile', PAY:'ig_payments_final_mobile', BIZ:'ig_business_final_mobile' };
+const uid = ()=> Math.random().toString(36).slice(2,9);
+function load(k,fallback){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : fallback; }catch(e){ return fallback; } }
+function save(k,v){ localStorage.setItem(k, JSON.stringify(v)); }
+function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function escCsv(s){ if(s==null) return ''; s=String(s); if(s.includes(',')||s.includes('\n')||s.includes('"')) return '"' + s.replace(/"/g,'""') + '"'; return s; }
 
-/* --------------------- Seed data --------------------- */
+/* ================= Seed demo data if needed ================= */
 if(!localStorage.getItem(KEY.BIZ)){
   save(KEY.BIZ, { name:'IGODYE Rentals', address:'123 Gold Street, Accra', phone:'+233 55 000 0000', email:'info@igodyerentals.com' });
 }
@@ -187,8 +207,8 @@ if(!localStorage.getItem(KEY.P)){
   save(KEY.P, props); save(KEY.T, tenants); save(KEY.PAY, payments);
 }
 
-/* --------------------- App state & DOM --------------------- */
-let state = { view: (location.hash? location.hash.replace('#','') : 'dashboard') };
+/* ================= App state & elements ================= */
+let state = { view: (location.hash ? location.hash.replace('#','') : 'dashboard') };
 const navButtons = document.querySelectorAll('#nav button');
 const appContent = document.getElementById('appContent');
 const bizSummary = document.getElementById('bizSummary');
@@ -201,7 +221,7 @@ const modalClose = document.getElementById('modalClose');
 const printBtn = document.getElementById('printBtn');
 const downloadPdfBtn = document.getElementById('downloadPdfBtn');
 
-/* --------------------- Navigation & mobile menu --------------------- */
+/* ================= Navigation & mobile menu ================= */
 navButtons.forEach(b => b.addEventListener('click', ()=> navigate(b.dataset.view)));
 function navigate(view){ state.view = view; location.hash = view; closeSidebarIfMobile(); render(); }
 window.addEventListener('hashchange', ()=> { const v = location.hash.replace('#',''); if(v) navigate(v); });
@@ -209,20 +229,21 @@ window.addEventListener('hashchange', ()=> { const v = location.hash.replace('#'
 hamburgerBtn.addEventListener('click', ()=> { sidebar.classList.toggle('open'); });
 function closeSidebarIfMobile(){ if(window.innerWidth <= 1000) sidebar.classList.remove('open'); }
 
-document.getElementById('topExportBtn').addEventListener('click', ()=> exportPaymentsCSV(true)); // export all by default
+/* top actions */
+document.getElementById('topExportBtn').addEventListener('click', ()=> exportPaymentsCSV(true));
 document.getElementById('topAddPaymentBtn').addEventListener('click', ()=> navigate('payments'));
 
-/* --------------------- Modal --------------------- */
+/* modal controls */
 modalClose.addEventListener('click', hideModal);
 modal.addEventListener('click', (e)=> { if(e.target === modal) hideModal(); });
-function showModal(html){
-  modalBody.innerHTML = html;
-  const biz = load(KEY.BIZ, {}); const mb = document.getElementById('modalBizContact'); if(mb) mb.textContent = `${biz.address||''} • ${biz.phone||''} • ${biz.email||''}`;
+function showModal(contentHtml){
+  modalBody.innerHTML = contentHtml;
+  const biz = load(KEY.BIZ, {}); const mb = document.getElementById('modalBizContact'); if(mb) mb.textContent = `${biz.address || ''} • ${biz.phone || ''} • ${biz.email || ''}`;
   modal.style.display = 'flex'; modal.setAttribute('aria-hidden','false'); modalBody.scrollTop = 0;
 }
 function hideModal(){ modal.style.display = 'none'; modal.setAttribute('aria-hidden','true'); }
 
-/* --------------------- Router render --------------------- */
+/* ================= Router render ================= */
 function render(){
   const biz = load(KEY.BIZ, {});
   bizSummary.textContent = biz.address || '';
@@ -238,7 +259,7 @@ function render(){
   else appContent.innerHTML = '<div class="card">Not found</div>';
 }
 
-/* --------------------- DASHBOARD --------------------- */
+/* ================= Dashboard (vertical stack) ================= */
 function renderDashboard(){
   const props = load(KEY.P, []), tenants = load(KEY.T, []), payments = load(KEY.PAY, []);
   const totalCollected = payments.reduce((s,p)=>s + Number(p.amount||0), 0);
@@ -272,18 +293,16 @@ function renderDashboard(){
 
   appContent.innerHTML = `
     <div style="margin-bottom:12px">
-      <div class="insights-wrapper">
-        <div class="insights">
-          <div class="insight"><div class="title">Total Rent Collected</div><div class="value">GHS ${totalCollected}</div></div>
-          <div class="insight"><div class="title">Total Tenants</div><div class="value">${tenantsArr.length}</div></div>
-          <div class="insight"><div class="title">Total Store Rooms</div><div class="value">${propsArr.length}</div></div>
-          <div class="insight"><div class="title">Active Rental Years</div><div class="value">${esc(activeYears)}</div></div>
-          <div class="insight"><div class="title">Outstanding Rent (approx)</div><div class="value">GHS ${outstanding}</div></div>
-          <div class="insight"><div class="title">Average Rent per Year</div><div class="value">GHS ${avgRentPerYear}</div></div>
-          <div class="insight"><div class="title">Top Paying Tenant</div><div class="value">${esc(topTenantName)}</div></div>
-          <div class="insight"><div class="title">Most Rented Store Room</div><div class="value">${esc(topPropName)}</div></div>
-          <div class="insight"><div class="title">Upcoming Renewals (60 days)</div><div class="value">${upcomingRenewals}</div></div>
-        </div>
+      <div class="insights">
+        <div class="insight"><div class="title">Total Rent Collected</div><div class="value">GHS ${totalCollected}</div></div>
+        <div class="insight"><div class="title">Total Tenants</div><div class="value">${tenantsArr.length}</div></div>
+        <div class="insight"><div class="title">Total Store Rooms</div><div class="value">${propsArr.length}</div></div>
+        <div class="insight"><div class="title">Active Rental Years</div><div class="value">${esc(activeYears)}</div></div>
+        <div class="insight"><div class="title">Outstanding Rent (approx)</div><div class="value">GHS ${outstanding}</div></div>
+        <div class="insight"><div class="title">Average Rent per Year</div><div class="value">GHS ${avgRentPerYear}</div></div>
+        <div class="insight"><div class="title">Top Paying Tenant</div><div class="value">${esc(topTenantName)}</div></div>
+        <div class="insight"><div class="title">Most Rented Store Room</div><div class="value">${esc(topPropName)}</div></div>
+        <div class="insight"><div class="title">Upcoming Renewals (60 days)</div><div class="value">${upcomingRenewals}</div></div>
       </div>
     </div>
 
@@ -307,6 +326,7 @@ function renderDashboard(){
     </div>
   `;
 
+  // draw charts
   drawBarChart(document.getElementById('yearBar'), years.map(String), years.map(y=>perYear[y]||0));
   const propTotals = propsArr.map(p => ({ name:p.name, total: payments.filter(x=>x.propertyId===p.id).reduce((a,b)=>a+Number(b.amount||0),0) }));
   drawPieChart(document.getElementById('propPieChart'), propTotals.map(x=>x.name), propTotals.map(x=>x.total));
@@ -315,7 +335,7 @@ function renderDashboard(){
   const pt = document.getElementById('progressText'); if(pt) pt.textContent = `${Math.min(100,percent)}% of expected collected (${years.length || 1} years considered)`;
 }
 
-/* --------------------- PROPERTIES --------------------- */
+/* ================= Properties ================= */
 function renderProperties(){
   const props = load(KEY.P, []);
   appContent.innerHTML = `
@@ -333,7 +353,8 @@ function renderProperties(){
     </div>
   `;
   function renderList(){
-    const el = document.getElementById('propList'); el.innerHTML = props.map(p=>`
+    const el = document.getElementById('propList');
+    el.innerHTML = props.map(p=>`
       <div style="display:flex;justify-content:space-between;align-items:center;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);margin-bottom:8px">
         <div><div style="font-weight:700">${esc(p.name)}</div><div class="small" style="color:var(--muted)">${esc(p.address)}</div></div>
         <div style="text-align:right"><div>GHS ${p.rent}</div><div style="margin-top:6px"><button class="btn" data-edit="${p.id}">Edit</button> <button class="btn" data-del="${p.id}">Delete</button></div></div>
@@ -341,6 +362,7 @@ function renderProperties(){
     `).join('');
   }
   renderList();
+
   document.getElementById('addPropBtn').addEventListener('click', ()=>{
     const name = document.getElementById('propName').value.trim();
     const address = document.getElementById('propAddress').value.trim();
@@ -348,6 +370,7 @@ function renderProperties(){
     if(!name || !rent){ alert('Name and annual rent required'); return; }
     props.push({id:uid(), name, address, rent}); save(KEY.P, props); render();
   });
+
   document.getElementById('propList').addEventListener('click', (e)=>{
     const id = e.target.dataset.del || e.target.dataset.edit; if(!id) return;
     if(e.target.dataset.del){ if(confirm('Delete store room?')){ const idx = props.findIndex(x=>x.id===id); if(idx>-1) props.splice(idx,1); save(KEY.P, props); const tenants = load(KEY.T, []); tenants.forEach(t=>{ if(t.propertyId===id) t.propertyId=''; }); save(KEY.T, tenants); render(); } }
@@ -355,9 +378,9 @@ function renderProperties(){
   });
 }
 
-/* --------------------- TENANTS --------------------- */
+/* ================= Tenants ================= */
 function renderTenants(){
-  const tenants = load(KEY.T, []); const props = load(KEY.P, []);
+  const tenants = load(KEY.T, []), props = load(KEY.P, []);
   appContent.innerHTML = `
     <div class="card">
       <h3 style="margin-top:0">Add Tenant</h3>
@@ -369,10 +392,14 @@ function renderTenants(){
       <div style="margin-top:8px"><button class="btn primary" id="addTenBtn">Add Tenant</button></div>
     </div>
     <div style="height:12px"></div>
-    <div class="card"><h3 style="margin-top:0">Tenant List</h3><div id="tenList"></div></div>
+    <div class="card">
+      <h3 style="margin-top:0">Tenant List</h3>
+      <div id="tenList"></div>
+    </div>
   `;
   function renderList(){
-    const el = document.getElementById('tenList'); el.innerHTML = tenants.map(t=>`
+    const el = document.getElementById('tenList');
+    el.innerHTML = tenants.map(t=>`
       <div style="display:flex;justify-content:space-between;align-items:center;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);margin-bottom:8px">
         <div><div style="font-weight:700">${esc(t.name)}</div><div class="small" style="color:var(--muted)">${esc(t.phone)} • ${esc(t.email)}</div><div class="small" style="color:var(--muted)">Lease: ${esc(t.leaseStart||'-')} → ${esc(t.leaseEnd||'-')}</div></div>
         <div><button class="btn" data-edit="${t.id}">Edit</button> <button class="btn" data-del="${t.id}">Delete</button></div>
@@ -380,6 +407,7 @@ function renderTenants(){
     `).join('');
   }
   renderList();
+
   document.getElementById('addTenBtn').addEventListener('click', ()=>{
     const name = document.getElementById('tenName').value.trim();
     const phone = document.getElementById('tenPhone').value.trim();
@@ -390,6 +418,7 @@ function renderTenants(){
     if(!name || !propertyId){ alert('Name and store room required'); return; }
     tenants.push({id:uid(), name, phone, email, propertyId, leaseStart, leaseEnd}); save(KEY.T, tenants); render();
   });
+
   document.getElementById('tenList').addEventListener('click', (e)=>{
     const id = e.target.dataset.del || e.target.dataset.edit; if(!id) return;
     if(e.target.dataset.del){ if(confirm('Delete tenant?')){ let arr = load(KEY.T, []); arr = arr.filter(x=>x.id!==id); save(KEY.T, arr); render(); } }
@@ -397,7 +426,7 @@ function renderTenants(){
   });
 }
 
-/* --------------------- PAYMENTS (with filters) --------------------- */
+/* ================= Payments (with filters) ================= */
 function renderPaymentsPage(){
   appContent.innerHTML = `
     <div class="card">
@@ -423,7 +452,7 @@ function renderPaymentsPage(){
         <div style="margin-left:auto;display:flex;gap:8px"><button class="btn" id="clearFiltersBtn">Clear Filters</button><button class="btn" id="exportFilteredCSVBtn">Export Filtered CSV</button></div>
       </div>
 
-      <div id="paymentsList"></div>
+      <div id="paymentsList" class="overflow-x"></div>
 
       <div style="height:12px"></div>
 
@@ -504,6 +533,7 @@ function renderPaymentsPage(){
         <div style="margin-top:8px;display:flex;gap:8px"><button class="btn" data-print="${p.id}">View Receipt</button><button class="btn" data-del="${p.id}">Delete</button></div>
       </div>`;
     }).join('');
+
     el.querySelectorAll('button[data-del]').forEach(btn => btn.addEventListener('click', (e)=> {
       const id = e.target.dataset.del;
       if(confirm('Delete payment?')){ let arr = load(KEY.PAY, []); arr = arr.filter(x=>x.id !== id); save(KEY.PAY, arr); populateFilterControls(); render(); }
@@ -512,13 +542,11 @@ function renderPaymentsPage(){
     drawPaymentsFilteredChart();
   }
 
-  // initial chart draw
   function drawPaymentsFilteredChart(){
     const payments = load(KEY.PAY, []);
     const fy = document.getElementById('filterYear').value;
     const fp = document.getElementById('filterProp').value;
     const filtered = payments.filter(p => (fy ? String(p.year) === String(fy) : true) && (fp ? p.propertyId === fp : true));
-    // group by year (or by tenant if you prefer)
     const totals = {};
     filtered.forEach(p => totals[p.year] = (totals[p.year] || 0) + Number(p.amount||0));
     const years = Object.keys(totals).map(Number).sort((a,b)=>a-b);
@@ -528,7 +556,7 @@ function renderPaymentsPage(){
   }
 }
 
-/* --------------------- REPORTS --------------------- */
+/* ================= Reports ================= */
 function renderReports(){
   const payments = load(KEY.PAY, []), props = load(KEY.P, []);
   const totalsPerYear = {}; payments.forEach(p => totalsPerYear[p.year] = (totalsPerYear[p.year]||0) + Number(p.amount||0));
@@ -560,7 +588,7 @@ function renderReports(){
   document.getElementById('refreshReportsBtn').addEventListener('click', drawForSel);
 }
 
-/* --------------------- SETTINGS --------------------- */
+/* ================= Settings ================= */
 function renderSettings(){
   const biz = load(KEY.BIZ, {});
   appContent.innerHTML = `
@@ -581,20 +609,19 @@ function renderSettings(){
   });
 }
 
-/* --------------------- CONTACT --------------------- */
+/* ================= Contact ================= */
 function renderContact(){
   const biz = load(KEY.BIZ, {});
   appContent.innerHTML = `<div class="card"><h3 style="margin-top:0">Contact & Support</h3><p class="small">For support contact ${esc(biz.name||'IGODYE Rentals')} at ${esc(biz.email||'')} or ${esc(biz.phone||'')}.</p></div>`;
 }
 
-/* --------------------- CSV Export (all or filtered) --------------------- */
+/* ================= CSV Export ================= */
 function exportPaymentsCSV(all = true){
   const payments = load(KEY.PAY, []);
   const tenants = load(KEY.T, []);
   const properties = load(KEY.P, []);
   let toExport = payments;
   if(!all){
-    // use filters if available
     const fy = document.getElementById('filterYear') ? document.getElementById('filterYear').value : '';
     const fp = document.getElementById('filterProp') ? document.getElementById('filterProp').value : '';
     toExport = payments.filter(p => (fy ? String(p.year) === String(fy) : true) && (fp ? p.propertyId === fp : true));
@@ -611,7 +638,7 @@ function exportPaymentsCSV(all = true){
   const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = all ? 'IGODYE_Rentals_Payments_All.csv' : 'IGODYE_Rentals_Payments_Filtered.csv'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
 }
 
-/* --------------------- Receipt: view, print, download (html2canvas + jsPDF) --------------------- */
+/* ================= Receipt popup & print (iframe method — offline-friendly) ================= */
 function openReceiptPopup(paymentId){
   const payments = load(KEY.PAY, []), tenants = load(KEY.T, []), props = load(KEY.P, []), biz = load(KEY.BIZ, {});
   const p = payments.find(x=>x.id === paymentId); if(!p){ alert('Payment not found'); return; }
@@ -619,7 +646,6 @@ function openReceiptPopup(paymentId){
   const prop = props.find(x=>x.id===p.propertyId) || {name:p.propertyName || ''};
   const recNo = 'REC-' + Math.floor(1000 + Math.random()*9000);
 
-  // Modal preview (luxury dark)
   const modalHtml = `
     <div class="receipt-preview">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap">
@@ -661,54 +687,14 @@ function openReceiptPopup(paymentId){
 
   showModal(modalHtml);
 
-  // Build printable white receipt HTML with deep-black bold labels
   const printableHtml = buildPrintableHtmlForPrinting(biz, {
     recNo, year: p.year, date: p.date||'', tenantName: tenant.name||'', storeRoomName: prop.name||'', amount: p.amount, method: p.method||'', rentStart: p.rentStart||'', rentEnd: p.rentEnd||'', yearsRented: p.yearsRented||1
   });
 
-  // Print via iframe
   printBtn.onclick = ()=> iframePrint(printableHtml);
-  // Download as PDF: use html2canvas + jsPDF (dynamically load libs when needed)
-  downloadPdfBtn.onclick = async ()=> {
-    try {
-      await ensureHtml2CanvasAndJSPdf();
-      // create element to capture
-      const wrapper = document.createElement('div');
-      wrapper.innerHTML = printableHtml;
-      document.body.appendChild(wrapper);
-      // find the receipt element (in this printable html it's the .receipt)
-      const receiptEl = wrapper.querySelector('.receipt') || wrapper;
-      // use html2canvas to capture
-      const canvas = await html2canvas(receiptEl, { scale: 2 });
-      const imgData = canvas.toDataURL('image/jpeg', 0.95);
-      const pdf = new jsPDF('p', 'pt', 'a4');
-      // calculate fit
-      const pageWidth = pdf.internal.pageSize.getWidth();
-      const pageHeight = pdf.internal.pageSize.getHeight();
-      const imgWidth = pageWidth - 40; // margins
-      const ratio = canvas.width / canvas.height;
-      const imgHeight = imgWidth / ratio;
-      let y = 30;
-      pdf.addImage(imgData, 'JPEG', 20, y, imgWidth, imgHeight);
-      // if height exceeds page, add pages (simple split)
-      let remainingHeight = imgHeight;
-      while (imgHeight > pageHeight - 60) {
-        // if content longer than one page: break into more pages (rare for simple receipts)
-        pdf.addPage();
-        y = 30;
-        remainingHeight -= (pageHeight - 60);
-        // not slicing image here for simplicity (most receipts fit one page)
-        break;
-      }
-      pdf.save(`${esc(biz.name||'receipt')}_REC_${esc(String(recNo))}.pdf`);
-      document.body.removeChild(wrapper);
-    } catch(err){
-      alert('PDF export failed: ' + (err.message || err));
-    }
-  };
+  downloadPdfBtn.onclick = ()=> iframePrint(printableHtml); // user chooses Save as PDF in print dialog
 }
 
-// Generate printable HTML string (white background, gold border, deep-black labels & bold)
 function buildPrintableHtmlForPrinting(biz, data){
   const style = `
     <style>
@@ -725,43 +711,49 @@ function buildPrintableHtmlForPrinting(biz, data){
     </style>
   `;
   const html = `
-    <!doctype html><html><head><meta charset="utf-8"><title>Receipt - ${esc(biz.name||'IGODYE Rentals')}</title>${style}</head><body>
-      <div class="page"><div class="receipt printable">
-        <div class="header">
-          <div>
-            <div class="biz">${esc(biz.name||'IGODYE Rentals')}</div>
-            <div class="muted">${esc(biz.address||'')}</div>
-            <div class="muted">${esc(biz.phone||'')} • ${esc(biz.email||'')}</div>
+    <!doctype html>
+    <html>
+    <head><meta charset="utf-8"><title>Receipt - ${esc(biz.name||'IGODYE Rentals')}</title>${style}</head>
+    <body>
+      <div class="page">
+        <div class="receipt printable">
+          <div class="header">
+            <div>
+              <div class="biz">${esc(biz.name||'IGODYE Rentals')}</div>
+              <div class="muted">${esc(biz.address||'')}</div>
+              <div class="muted">${esc(biz.phone||'')} • ${esc(biz.email||'')}</div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-weight:700;color:var(--gold)">RECEIPT</div>
+              <div style="margin-top:8px"><div class="label">No:</div><div class="value">${esc(data.recNo)}</div></div>
+              <div><div class="label">Year:</div><div class="value">${esc(String(data.year))}</div></div>
+              <div><div class="label">Date:</div><div class="value">${esc(data.date)}</div></div>
+            </div>
           </div>
-          <div style="text-align:right">
-            <div style="font-weight:700;color:var(--gold)">RECEIPT</div>
-            <div style="margin-top:8px"><div class="label">No:</div><div class="value">${esc(data.recNo)}</div></div>
-            <div><div class="label">Year:</div><div class="value">${esc(String(data.year))}</div></div>
-            <div><div class="label">Date:</div><div class="value">${esc(data.date)}</div></div>
+
+          <hr style="border:none;border-top:1px solid rgba(0,0,0,0.08);margin:12px 0">
+
+          <div class="label">Tenant:</div><div class="value">${esc(data.tenantName)}</div>
+          <div class="label">Store Room:</div><div class="value">${esc(data.storeRoomName)}</div>
+          <div class="label">Amount Paid:</div><div class="value">GHS ${esc(String(data.amount))}</div>
+          <div class="label">Payment Method:</div><div class="value">${esc(data.method)}</div>
+
+          <div class="label">Rent Period:</div><div class="value">${esc(data.rentStart)} → ${esc(data.rentEnd)}</div>
+          <div class="label">Number of Years Rented:</div><div class="value">${esc(String(data.yearsRented))}</div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div><div style="font-weight:700;color:var(--gold)">Paid in Full</div><div class="muted">This receipt confirms payment for the year shown.</div></div>
+            <div class="signature"><div>__________________________</div><div style="font-size:12px;color:#333;margin-top:6px">Authorized Signature</div></div>
           </div>
+
         </div>
-
-        <hr style="border:none;border-top:1px solid rgba(0,0,0,0.08);margin:12px 0">
-
-        <div class="label">Tenant:</div><div class="value">${esc(data.tenantName)}</div>
-        <div class="label">Store Room:</div><div class="value">${esc(data.storeRoomName)}</div>
-        <div class="label">Amount Paid:</div><div class="value">GHS ${esc(String(data.amount))}</div>
-        <div class="label">Payment Method:</div><div class="value">${esc(data.method)}</div>
-
-        <div class="label">Rent Period:</div><div class="value">${esc(data.rentStart)} → ${esc(data.rentEnd)}</div>
-        <div class="label">Number of Years Rented:</div><div class="value">${esc(String(data.yearsRented))}</div>
-
-        <div style="display:flex;justify-content:space-between;align-items:center">
-          <div><div style="font-weight:700;color:var(--gold)">Paid in Full</div><div class="muted">This receipt confirms payment for the year shown.</div></div>
-          <div class="signature"><div>__________________________</div><div style="font-size:12px;color:#333;margin-top:6px">Authorized Signature</div></div>
-        </div>
-      </div></div>
-    </body></html>
+      </div>
+    </body>
+    </html>
   `;
   return html;
 }
 
-/* iframe print helper */
 function iframePrint(htmlContent){
   try {
     const iframe = document.createElement('iframe');
@@ -773,49 +765,13 @@ function iframePrint(htmlContent){
     setTimeout(()=> {
       try {
         iframe.contentWindow.focus();
-        setTimeout(()=> { try { iframe.contentWindow.print(); } catch(e){ console.error('Print failed', e); alert('Print failed: ' + (e.message||e)); } setTimeout(()=>{ try{ document.body.removeChild(iframe); }catch(e){} }, 600); }, 250);
+        setTimeout(()=> { try { iframe.contentWindow.print(); } catch(e){ console.error('Print failed', e); alert('Print failed: ' + (e.message||e)); } setTimeout(()=>{ try{ document.body.removeChild(iframe); }catch(e){} }, 600); }, 300);
       } catch(err){ console.error('Focus error', err); try{ document.body.removeChild(iframe);}catch(e){} }
-    }, 350);
+    }, 400);
   } catch(e){ alert('Printing failed: ' + e.message); }
 }
 
-/* Dynamically load html2canvas + jsPDF only when needed for PDF */
-let html2canvasPromise = null, jsPDFPromise = null;
-function ensureHtml2CanvasAndJSPdf(){
-  if(window.html2canvas && window.jspdf) return Promise.resolve();
-  const promises = [];
-  if(!window.html2canvas){
-    if(!html2canvasPromise){
-      html2canvasPromise = new Promise((res,rej)=>{
-        const s = document.createElement('script');
-        s.onload = ()=> res();
-        s.onerror = ()=> rej(new Error('Failed to load html2canvas'));
-        s.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
-        document.head.appendChild(s);
-      });
-    }
-    promises.push(html2canvasPromise);
-  }
-  if(!window.jspdf){
-    if(!jsPDFPromise){
-      jsPDFPromise = new Promise((res,rej)=>{
-        const s = document.createElement('script');
-        s.onload = ()=> {
-          // also create a small alias
-          window.jsPDF = window.jspdf && window.jspdf.jsPDF ? window.jspdf.jsPDF : window.jspdf;
-          res();
-        };
-        s.onerror = ()=> rej(new Error('Failed to load jsPDF'));
-        s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
-        document.head.appendChild(s);
-      });
-    }
-    promises.push(jsPDFPromise);
-  }
-  return Promise.all(promises);
-}
-
-/* --------------------- Charts (canvas) --------------------- */
+/* ================= Charts (canvas) ================= */
 function drawBarChart(canvas, labels, values){
   if(!canvas) return;
   const ctx = canvas.getContext('2d');
@@ -840,10 +796,11 @@ function drawPieChart(canvas, labels, values){
   labels.forEach((lab,i)=>{ const slice = (values[i]||0)/total; const end = start + slice*Math.PI*2; ctx.beginPath(); ctx.moveTo(cx,cy); ctx.arc(cx,cy,radius,start,end); ctx.closePath(); ctx.fillStyle = colors[i % colors.length]; ctx.fill(); const mid = (start+end)/2; const lx = cx + Math.cos(mid)*(radius+20); const ly = cy + Math.sin(mid)*(radius+20); ctx.fillStyle = '#000'; ctx.font = `${11*ratio}px sans-serif`; const percent = Math.round(slice*100) + '%'; ctx.fillText(`${lab} (${percent})`, lx - 40*ratio, ly); start = end; });
 }
 
-/* --------------------- Initial boot --------------------- */
+/* ================= Initial boot ================= */
 if(!location.hash) location.hash = state.view;
 render();
 window.render = render;
+
 </script>
 </body>
 </html>
